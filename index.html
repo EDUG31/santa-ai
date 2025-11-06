@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Santa AI Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://plus.unsplash.com/premium_photo-1681400745727-c69f8e47f524?ixlib=rb-4.1.0&auto=format&fit=crop&w=3000&q=80") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      padding-top: 50px;
+    }
+
+    #chatbox {
+      width: 400px;
+      height: 500px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 10px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    #userInput {
+      width: 300px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .message {
+      margin: 5px 0;
+    }
+
+    .user {
+      text-align: right;
+      color: #ffd700; /* gold for user */
+    }
+
+    .santa {
+      text-align: left;
+      color: #ff4d4d; /* red for Santa */
+    }
+  </style>
+</head>
+<body>
+  <h1>🎅 Santa AI Chatbot</h1>
+
+  <div id="chatbox"></div>
+  <input type="text" id="userInput" placeholder="Ask Santa a question..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    const santaResponses = [
+      "Ho ho ho! That’s on my nice list!",
+      "Mmm… I’m checking my list… yes, yes!",
+      "Cookies or milk? Always important!",
+      "I love snow days! ❄️",
+      "Reindeer are ready for Christmas Eve!",
+      "Ho ho… I’m not sure about that one!",
+      "Hmm… maybe ask again later!",
+      "I need to check the elves’ workshop!",
+      "Yule be surprised! 🎄",
+      "Ho ho ho! Merry Christmas!"
+    ];
+
+    function sendMessage() {
+      const inputBox = document.getElementById("userInput");
+      const chatbox = document.getElementById("chatbox");
+      const userMessage = inputBox.value.trim();
+
+      if (userMessage === "") return;
+
+      // Show user's message
+      const userDiv = document.createElement("div");
+      userDiv.className = "message user";
+      userDiv.innerText = userMessage;
+      chatbox.appendChild(userDiv);
+
+      inputBox.value = "";
+
+      // Decide if Santa "knows" the answer (50% chance)
+      const knowsAnswer = Math.random() < 0.5;
+
+      let santaMessage;
+      if (knowsAnswer) {
+        // Pick a random known response
+        santaMessage = santaResponses[Math.floor(Math.random() * 5)]; // first 5 are "known"
+      } else {
+        // Generic fallback
+        santaMessage = santaResponses[Math.floor(5 + Math.random() * 5)]; // last 5 are "unknown"
+      }
+
+      const santaDiv = document.createElement("div");
+      santaDiv.className = "message santa";
+      
+      // Simulate typing delay
+      setTimeout(() => {
+        santaDiv.innerText = santaMessage;
+        chatbox.appendChild(santaDiv);
+        chatbox.scrollTop = chatbox.scrollHeight;
+      }, 500 + Math.random() * 500);
+    }
+  </script>
+</body>
+</html>
